@@ -1,7 +1,7 @@
 <h1 align="center">Clavion</h1>
 <p align="center"><b>Cross-bank mule network detection</b><br>Hackday 2.0 &nbsp; · &nbsp; FIN06 &nbsp; · &nbsp; Synthetic banking data</p>
 <p align="center">
-  <a href="https://champion-08.github.io/CLAVION/"><strong>Launch live demo ↗</strong></a>
+  <a href="https://champion-08.github.io/CLAVION/"><strong>Admin sign in ↗</strong></a>
   &nbsp; · &nbsp; <a href="#try-it-in-one-minute">Demo walkthrough</a>
   &nbsp; · &nbsp; <a href="#run-locally">Run locally</a>
   &nbsp; · &nbsp; <a href="docs/guide.md">Field guide</a>
@@ -13,9 +13,7 @@
 
 ## Try it in one minute
 
-[Open Clavion in your browser](https://champion-08.github.io/CLAVION/) and select **Guided demo**. Anyone can try the synthetic network without installing software or signing in. Reviews stay in your browser. Use fictional details only.
-
-For a separate workspace with an admin password, [run the Node.js version](#run-locally).
+[Open Clavion](https://champion-08.github.io/CLAVION/), sign in with your demo credentials and select **Guided demo**. For an independent copy, [run locally](#run-locally).
 
 1. **Start with Aster Bank.** Count its alerts, then advance to the combined view.
 2. **Trace the loop.** Select **Trace loop** to follow six transfers across ten minutes back to the starting account.
@@ -57,10 +55,16 @@ Save the generated admin password in a password manager. Open http://127.0.0.1:3
 
 ## Deploy with GitHub and Render
 
-1. GitHub Pages serves the public demo from `index.html`. The admin workspace uses `server.cjs` and `dashboard.html` on a separate host. Keep the Pages link for judges and share the admin URL only with authorized users.
+1. For server-enforced authentication, use the Node.js service. GitHub Pages runs the separate encrypted demo described below.
 2. Push the project to GitHub. In Render choose New → Blueprint and connect Champion-08/CLAVION on main. Use render.yaml and set ADMIN_PASSWORD to a unique random secret of at least 16 characters. The hosted password is separate from your local one.
 3. Open the assigned HTTPS URL, sign in as admin, and check that signing out returns you to the login page. Set ADMIN_USER in Render if desired. Rotate secrets through the host and restart the service.
 4. Use one server instance behind HTTPS. Sessions and login throttles are in memory and reset on restart. A public repository still exposes demo source and synthetic data. Keep all real banking information out of this prototype.
+
+## GitHub Pages sign-in
+
+Run `node pages.cjs` locally with Node 24. On the first run, store the generated password for username `admin`. The password stays in the ignored file `.env.pages`. Never share that file or reuse a real password. Commit the generated `workspace.bin` after rebuilding. Rebuild after edits to the demo scripts or template. To rotate the demo password move `.env.pages` outside the repository and rebuild.
+
+GitHub Pages serves a static login form. Web Crypto decrypts the demo in the tab. Refresh, inactivity or Settings → Sign out locks it. Browser-local cases remain on the device. The repository and historical builds are public. Anyone can run their own copy, and old passwords can still unlock old builds. Use synthetic data only. The Node.js service manages separate server sessions and credentials.
 
 ## Tests
 

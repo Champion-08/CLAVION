@@ -1,20 +1,53 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clavion | Cross-bank intelligence</title>
-<link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/night.css"><header><strong><svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#49f1df" stroke-width="4.5"><path d="M35 11L20 3 5 12v16l15 9 15-9M29 15l-9-5-9 6v8l9 5 9-5"/><path stroke="#7e9cff" d="M19 20h17"/></svg>Clavion</strong>
-<nav><button onclick="page(0)"><i data-lucide="network"></i>Network</button><button onclick="page(1)"><i data-lucide="arrow-right-left"></i>Transactions</button><button onclick="page(2)"><i data-lucide="chart-no-axes-combined"></i>Evaluation</button><button onclick="historyLog()"><i data-lucide="folder-open"></i>Cases <span id="badge"></span></button></nav>
-<button id="live" onclick="toggleLive()">Start simulation</button><button class="assist" onclick="clavis()"><i data-lucide="sparkles"></i>Clavis</button><button id="preferences" onclick="openPrefs()">⚙ Settings</button></header><link rel="stylesheet" href="assets/admin.css">
-<main><section><div><h1 id="title"></h1><small>Public demo · Synthetic data &nbsp; / &nbsp; Cross-bank mule detection &nbsp; · &nbsp; 19 Dec 2026 &nbsp; · &nbsp; IST</small></div><aside><button onclick="settings()"><i data-lucide="sliders-horizontal"></i>Threshold <b id="cut"></b></button><button onclick="download()"><i data-lucide="download"></i>Export</button><button class="primary" onclick="tour(0)"><i data-lucide="play"></i>Guided demo</button></aside></section>
-<div id="guide"></div><div id="stats"></div><div id="lab"></div><div id="feed"></div><div id="body"></div></main><main id="casePage" hidden></main>
-<main id="prefs" hidden>
-<section><div><small>PUBLIC DEMO</small><h1>Settings</h1></div><button onclick="page(current)">Back to dashboard</button></section>
-<div class="prefgrid"><article><h2>Investigation defaults</h2>
-<p>Apply these preferences to this browser.</p>
-<label for="defaultCut">Risk threshold <output id="riskOut"></output></label>
-<input id="defaultCut" type="range" min="1" max="100" oninput="$('riskOut').value=this.value">
-<label for="startView">Opening view</label>
-<select id="startView"><option>Network</option><option>Transactions</option><option>Evaluation</option></select>
-<label><input type="checkbox" id="largeType"> Larger workspace text</label>
-<aside><button class="primary" onclick="savePrefs()">Save changes</button><button onclick="fillPrefs(65,0,false)">Reset fields</button></aside>
-<p role="status" id="saved"></p></article>
-<article><h2>Public demo</h2><p>Explore six fictional banks using synthetic transactions. No bank connection or admin account is required.</p><h3>Case history</h3><p>Your reviews stay in this browser. Export them before clearing site data. Keep personal and banking details out of case notes.</p><button onclick="historyLog()">Manage cases →</button></article></div></main><dialog><section><h2 id="name"></h2><button onclick="this.closest('dialog').close()" aria-label="Close"><i data-lucide="x"></i></button></section><div id="detail"></div></dialog>
-<script src="assets/icons.js"></script><script src="src/model.js"></script><script src="src/app.js"></script><script src="src/lab.js"></script><script src="src/desk.js"></script><script src="assets/land.js"></script><script src="src/atlas.js"></script><script src="src/ops.js"></script><script src="src/clavis.js"></script><script src="src/graph.js"></script><script src="demo.js"></script></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin sign in · Clavion</title>
+<style>
+@font-face{font-family:Inter;src:url(assets/inter.woff2)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 58%,#0f2740,transparent 58%),#060e1a;color:#f3f8ff;font:15px Inter,system-ui;min-height:100svh;display:grid;place-items:center}
+main{width:min(1160px,90%);display:grid;grid-template-columns:1.45fr 1fr;gap:6%;align-items:center}
+strong{display:flex;align-items:center;gap:12px;font-size:26px}h1{font-size:clamp(36px,4vw,60px);letter-spacing:-.05em;margin:42px 0 0}span,small{color:#58f2db}
+img{width:100%;mix-blend-mode:screen;mask-image:radial-gradient(ellipse,black 40%,transparent 73%);margin-top:20px}
+form{background:linear-gradient(140deg,#112339,#091523);border:1px solid #25445d;border-radius:24px;padding:clamp(24px,3vw,48px);box-shadow:0 28px 80px #01061380}
+small{font:600 11px monospace;letter-spacing:2px}h2{font-size:32px;letter-spacing:-1px;margin:16px 0 8px}p{color:#a9bcd2;line-height:1.6;margin:0}
+label{display:block;margin:26px 0 9px;font-weight:600;font-size:14px}input,button{width:100%;font:inherit;color:white;background:#071221;border:1px solid #314862;border-radius:10px;padding:15px}
+input:focus{outline:2px solid #58f2db}div{position:relative}button{cursor:pointer;background:#55ebd8;color:#04201f;font-weight:700;border:0}div button{position:absolute;right:3px;top:3px;background:transparent;width:auto;color:#68eada;font-size:13px}#password{padding-right:70px}
+[role=alert]{font-size:13px;color:#ff97aa;min-height:34px;padding:6px 0}footer{margin-top:23px;text-align:center;font-size:12px;color:#94aac2}
+@media(max-width:800px){main{display:block;max-width:440px;padding:30px 0}h1,img{display:none}strong{margin-bottom:24px}}
+</style>
+<main><section><strong><svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#49f1df" stroke-width="4.5"><path d="M35 11L20 3 5 12v16l15 9 15-9M29 15l-9-5-9 6v8l9 5 9-5"/><path stroke="#7e9cff" d="M19 20h17"/></svg> Clavion</strong><h1>Cross-bank<br><span>mule detection</span></h1><img src="signal.png" alt="Synthetic payment network with a suspicious route highlighted in red"></section>
+<form method="post"><small>RESTRICTED ACCESS</small><h2>Admin sign in</h2><p>Use your GitHub Pages demo credentials.</p>
+<label for="user">Username</label><input id="user" autocomplete="username" required>
+<label for="password">Password</label><div><input id="password" type="password" autocomplete="current-password" required><button type="button">Show</button></div>
+<p role="alert"></p><button type="submit">Sign in &nbsp; →</button><footer>Session locks after 30 minutes of inactivity</footer></form></main>
+<script>
+(()=>{
+const form=document.querySelector('form'),pass=document.querySelector('#password'),toggle=form.querySelector('div button'),msg=form.querySelector('p[role]')
+toggle.onclick=()=>{const hide=pass.type==='text';pass.type=hide?'password':'text';toggle.textContent=hide?'Show':'Hide'}
+form.onsubmit=async e=>{
+ e.preventDefault()
+ const submit=form.querySelector('[type=submit]')
+ submit.disabled=true
+ msg.textContent='Unlocking workspace…'
+ try{
+  if(!crypto.subtle){msg.textContent='Open this page over HTTPS.';return}
+  const response=await fetch('workspace.bin',{cache:'no-store'})
+  if(!response.ok){msg.textContent='Demo unavailable. Check the Pages deployment.';return}
+  const bytes=new Uint8Array(await response.arrayBuffer())
+  const input=form.querySelector('#user').value.trim()+'\0'+pass.value
+  pass.value=''
+  const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(input),'PBKDF2',false,['deriveKey'])
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes.slice(0,16),iterations:600000,hash:'SHA-256'},raw,{name:'AES-GCM',length:256},false,['decrypt'])
+  const content=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(16,28)},key,bytes.slice(28))
+  const frame=document.createElement('iframe')
+  frame.title='Clavion workspace'
+  frame.allowFullscreen=true
+  frame.style='position:fixed;inset:0;width:100%;height:100%;border:none'
+  frame.srcdoc=new TextDecoder().decode(content)
+  document.body.replaceChildren(frame)
+  document.title='Clavion | Cross-bank intelligence'
+  addEventListener('pagehide',()=>frame.remove())
+  addEventListener('pageshow',event=>{if(event.persisted)location.reload()})
+ }catch(error){msg.textContent=error.name==='OperationError'?'Incorrect username or password.':'Unable to open the demo. Check your connection.'}
+ finally{submit.disabled=false}
+}
+})()
+</script></html>

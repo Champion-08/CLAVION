@@ -24,3 +24,13 @@ function savePrefs(){
 }
 document.body.classList.toggle('readable',!!defaults.big)
 if(defaults.cut!==65||defaults.view){limit=defaults.cut;page(defaults.view)}
+
+let lastInput=Date.now()
+function lockIfIdle(){
+ if(Date.now()-lastInput>=1800000){parent.location.reload();return true}
+}
+for(const event of ['keydown','pointerdown','wheel','touchstart']){
+ addEventListener(event,()=>{if(!lockIfIdle())lastInput=Date.now()},{capture:true,passive:true})
+}
+document.addEventListener('visibilitychange',lockIfIdle)
+setInterval(lockIfIdle,5000)

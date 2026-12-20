@@ -4,7 +4,10 @@ exclude:
   - login.html
   - server.cjs
   - setup.cjs
-  - signal.png
+  - pages.cjs
+  - src
+  - demo.js
+  - _workspace.html
   - src/admin.js
   - tests
   - render.yaml
