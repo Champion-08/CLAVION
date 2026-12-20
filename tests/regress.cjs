@@ -7,7 +7,7 @@ p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)})
 p.setDefaultTimeout(30000)
 const click=s=>p.locator(s).first().click(), close=()=>click('dialog section button'),value=s=>p.evaluate(s)
 try{
-await p.goto('http://127.0.0.1:3000')
+await require('./login.cjs')(p)
 await click('nav button:last-child');await click('#casePage .primary');await click('#detail .primary')
 await p.fill('#reason','Test draft <example>');await click('details summary');await click('details td button');await click('.back')
 assert.equal(await p.inputValue('#reason'),'Test draft <example>')

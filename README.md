@@ -1,19 +1,19 @@
 <h1 align="center">Clavion</h1>
 <p align="center"><b>Cross-bank mule network detection</b><br>Hackday 2.0 &nbsp; · &nbsp; FIN06 &nbsp; · &nbsp; Synthetic banking data</p>
 <p align="center">
-  <a href="https://champion-08.github.io/CLAVION/"><strong>Launch the live demo ↗</strong></a>
+  <a href="#run-locally"><strong>Admin setup</strong></a>
   &nbsp; · &nbsp; <a href="#try-it-in-one-minute">Demo walkthrough</a>
   &nbsp; · &nbsp; <a href="#run-locally">Run locally</a>
   &nbsp; · &nbsp; <a href="docs/guide.md">Field guide</a>
 </p>
 
-[![Clavion dashboard showing transfer hotspots across India and a ranked queue of eight alerts](docs/dashboard.png)](https://champion-08.github.io/CLAVION/)
+[![Clavion dashboard showing transfer hotspots across India and a ranked queue of eight alerts](docs/dashboard.png)](#run-locally)
 
 **Can you spot a money mule without flagging a busy merchant?** Both can receive hundreds of payments. Clavion lets you follow where the money goes next, how quickly it moves and which connections become visible when six banks share transaction records.
 
 ## Try it in one minute
 
-Open the [live demo](https://champion-08.github.io/CLAVION/) and select **Guided demo**.
+[Start the server](#run-locally), sign in and select **Guided demo**.
 
 1. **Start with Aster Bank.** Count its alerts, then advance to the combined view.
 2. **Trace the loop.** Select **Trace loop** to follow six transfers across ten minutes back to the starting account.
@@ -40,17 +40,33 @@ At 54, the detector catches the last mule and also flags two legitimate merchant
 
 ## Run locally
 
-Open `index.html` in a browser for an offline demo. All assets ship with the project. No API key, build step or database is required.
-
-For a local server, clone the project and run Python 3 from the repository root.
+Install Node.js 24 LTS. In the project folder run
 
 ```sh
-git clone https://github.com/Champion-08/CLAVION.git
-cd CLAVION
-python3 -m http.server 3000 --bind 127.0.0.1
+npm run setup
+npm start
 ```
 
-On Windows, use `py` in place of `python3`. Open [127.0.0.1:3000](http://127.0.0.1:3000/). Cases stay in the browser for that address. Export them before switching devices or clearing site data.
+Save the generated admin password in a password manager. Open http://127.0.0.1:3000 and sign in as **admin**. Setup writes a private, ignored `.env` once. Never commit or share it. To rotate credentials, edit that file and restart. No runtime dependencies are required.
+
+**Settings** controls the default threshold, opening view and text size. It also lets you sign out of one session or all sessions. The server expires idle sessions after 30 minutes. Open tabs check every 15 seconds. Cases and preferences remain in browser storage after sign-out. Export cases before changing device or domain. Use synthetic data only.
+
+## Deploy with GitHub and Render
+
+1. Unpublish the old GitHub Pages deployment under repository Settings → Pages and set the publishing branch to None. Static hosting cannot enforce login. Never serve this folder with a static file server.
+2. Push the project to GitHub. In Render choose New → Blueprint and connect Champion-08/CLAVION on main. Use render.yaml and set ADMIN_PASSWORD to a unique random secret of at least 16 characters. The hosted password is separate from your local one.
+3. Open the assigned HTTPS URL, sign in as admin, and update any presentation QR codes and public links. Set ADMIN_USER in Render if desired. Rotate secrets through the host and restart the service.
+4. Use one server instance behind HTTPS. Sessions and login throttles are in memory and reset on restart. A public repository still exposes demo source and synthetic data. Keep all real banking information out of this prototype.
+
+## Tests
+
+With the local server running, open another terminal in this folder. Use a separate demo instance because these tests revoke all its sessions.
+
+```sh
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+npm test
+```
 
 ## Explore the code
 

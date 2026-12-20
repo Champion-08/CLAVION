@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: clavion
+    runtime: node
+    buildCommand: node --version
+    startCommand: npm start
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false

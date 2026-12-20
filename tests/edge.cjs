@@ -6,7 +6,7 @@ const errors=[];p.on('pageerror',e=>{errors.push(e.message);console.log(e.messag
 p.setDefaultTimeout(15000)
 try{
 await p.addInitScript(()=>{Storage.prototype.setItem=()=>{throw Error('storage blocked')}})
-await p.goto('http://127.0.0.1:3000')
+await require('./login.cjs')(p)
 await p.click('.radar')
 await p.locator('.ribbon').first().dispatchEvent('click')
 await p.keyboard.press('Escape')

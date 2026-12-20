@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin sign in · Clavion</title>
+<style>
+@font-face{font-family:Inter;src:url(/assets/inter.woff2)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 58%,#0f2740,transparent 58%),#060e1a;color:#f3f8ff;font:15px Inter,system-ui;min-height:100svh;display:grid;place-items:center}
+main{width:min(1160px,90%);display:grid;grid-template-columns:1.45fr 1fr;gap:6%;align-items:center}
+strong{display:flex;align-items:center;gap:12px;font-size:26px}h1{font-size:clamp(36px,4vw,60px);letter-spacing:-.05em;margin:42px 0 0}span,small{color:#58f2db}
+img{width:100%;mix-blend-mode:screen;mask-image:radial-gradient(ellipse,black 40%,transparent 73%);margin-top:20px}
+form{background:linear-gradient(140deg,#112339,#091523);border:1px solid #25445d;border-radius:24px;padding:clamp(24px,3vw,48px);box-shadow:0 28px 80px #01061380}
+small{font:600 11px monospace;letter-spacing:2px}h2{font-size:32px;letter-spacing:-1px;margin:16px 0 8px}p{color:#a9bcd2;line-height:1.6;margin:0}
+label{display:block;margin:26px 0 9px;font-weight:600;font-size:14px}input,button{width:100%;font:inherit;color:white;background:#071221;border:1px solid #314862;border-radius:10px;padding:15px}
+input:focus{outline:2px solid #58f2db}div{position:relative}button{cursor:pointer;background:#55ebd8;color:#04201f;font-weight:700;border:0}div button{position:absolute;right:3px;top:3px;background:transparent;width:auto;color:#68eada;font-size:13px}#password{padding-right:70px}
+[role=alert]{font-size:13px;color:#ff97aa;min-height:34px;padding:6px 0}footer{margin-top:23px;text-align:center;font-size:12px;color:#94aac2}
+@media(max-width:800px){main{display:block;max-width:440px;padding:30px 0}h1,img{display:none}strong{margin-bottom:24px}}
+</style>
+<main><section><strong><svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#49f1df" stroke-width="4.5"><path d="M35 11L20 3 5 12v16l15 9 15-9M29 15l-9-5-9 6v8l9 5 9-5"/><path stroke="#7e9cff" d="M19 20h17"/></svg> Clavion</strong><h1>Cross-bank<br><span>mule detection</span></h1><img src="/signal.png" alt="Synthetic payment network with a suspicious route highlighted in red"></section>
+<form method="post"><small>RESTRICTED ACCESS</small><h2>Admin sign in</h2><p>Enter your Clavion credentials to continue.</p>
+<label for="user">Username</label><input id="user" autocomplete="username" required>
+<label for="password">Password</label><div><input id="password" type="password" autocomplete="current-password" required><button type="button">Show</button></div>
+<p role="alert"></p><button type="submit">Sign in &nbsp; →</button><footer>Session locks after 30 minutes of inactivity</footer></form></main>
+<script>
+const form=document.querySelector('form'),pass=document.querySelector('#password'),toggle=form.querySelector('div button'),msg=form.querySelector('p[role]')
+toggle.onclick=()=>{const hide=pass.type==='text';pass.type=hide?'password':'text';toggle.textContent=hide?'Show':'Hide'}
+form.onsubmit=async e=>{
+ e.preventDefault();msg.textContent='';const submit=form.querySelector('[type=submit]');submit.disabled=true
+ try{
+ const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user:form.querySelector('#user').value.trim(),password:pass.value})})
+ if(r.status===204){pass.value='';location.replace('/');return}
+ msg.textContent=r.status===429?'Too many attempts. Try again in five minutes.':'Incorrect username or password.'
+ }catch{msg.textContent='Connection lost. Try again.'}finally{submit.disabled=false}
+}
+</script></html>

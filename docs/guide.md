@@ -1,6 +1,6 @@
 # Clavion field guide
 
-[Back to the project](../README.md) · [Open Clavion](https://champion-08.github.io/CLAVION/)
+[Back to the project](../README.md) · [Open Clavion](../README.md#run-locally)
 
 ## 60-second demo
 1. Rotate the network. Select a bank to show how the central six-account loop crosses institutions. Arrows are represented by moving particles. Layout and loop emphasis are curated for this fixture.
@@ -33,24 +33,11 @@ Start simulation creates an in-memory baseline session at 13:30 IST. Every 2.1 s
 Cases → New case lets you select a visible account. Follow a transfer and use Back to retain a review draft. Save review captures the decision and underlying evidence. Search by account, case ID, bank or rationale. Update decision retains prior notes and the original transfers. Cases are stored per browser and origin. Export before switching browsers, moving to another URL, or clearing storage. If browser storage fails, export before leaving the session.
 
 ## Browser checks
-For development, serve this directory at http://127.0.0.1:3000 with a static HTTP server. Install Playwright and Chromium for testing. Run node tests/regress.cjs and node tests/edge.cjs. Set CHROMIUM to an installed Chromium executable to use it instead of Playwright's bundled browser. Tests use isolated contexts. No browser packages are required to run the demo.
+See [browser test setup](../README.md#tests).
 
-## Clavis and flow filters
 Clavis runs in the browser without a model service or API key. It uses rules to answer supported questions about the current time and bank scope. Examples include “Why was AC-3416 flagged?”, “Show its transactions”, “Which bank received the most?”, “Aster Bank to Orbit Bank” and “Trace ₹1.5 lakh”. Traces follow chronological debits and cannot establish ownership of funds.
 
 Flows offers all transfers, cross-bank only and flagged senders. This additional filter is local to the diagram. Clavis uses the broader dashboard snapshot unless you specify a narrower query. Select Routes to inspect a thin connection by name. Run node tests/flows.cjs with the browser test setup above.
 
 ## Run locally
-Clone the repository once and enter the project directory.
-
-```sh
-git clone https://github.com/Champion-08/CLAVION.git
-cd CLAVION
-```
-
-Open index.html directly or serve it locally with Python 3.
-
-- Windows — `py -m http.server 3000 --bind 127.0.0.1`
-- macOS or Linux — `python3 -m http.server 3000 --bind 127.0.0.1`
-
-Visit http://127.0.0.1:3000 and select Guided demo. Stop the server with Ctrl+C. Use the same address each time to keep access to browser-local cases. No build step, database or API key is required.
+See [admin setup](../README.md#run-locally).

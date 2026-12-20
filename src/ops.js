@@ -41,9 +41,11 @@ function chooseReview(){
  show('New case','<p>Select an account in the current snapshot. Highest scores appear first.</p><aside>'+choose(idOf(ranked[0]),'')+'<button class="primary" onclick="review(+$(&quot;detail&quot;).querySelector(&quot;select&quot;).value)">Review evidence</button></aside>'+rows(m.flags.slice(0,4)))
 }
 function leaveCases(){
+ $('prefs').hidden=true
  $('casePage').hidden=true;mainPanel.hidden=false
 }
 function historyLog(selected=-1){
+ $('prefs').hidden=true
  stopReplay()
  mainPanel.hidden=true;$('casePage').hidden=false
  document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===3))

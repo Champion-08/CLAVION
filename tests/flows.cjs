@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  const p=await browser.newPage({viewport:{width:1440,height:960}})
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
- await p.goto('http://127.0.0.1:3000')
+ await require('./login.cjs')(p)
  await p.click('#modes button:nth-child(2)')
  if(process.env.SNAP)await p.locator('.graph').screenshot({path:process.env.SNAP})
  await p.click('.flowTools button')
