@@ -1,0 +1,12 @@
+# GitHub Pages hosts the synthetic demo only.
+exclude:
+  - dashboard.html
+  - login.html
+  - server.cjs
+  - setup.cjs
+  - signal.png
+  - src/admin.js
+  - tests
+  - render.yaml
+  - package.json
+  - node_modules

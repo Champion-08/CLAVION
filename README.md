@@ -1,19 +1,21 @@
 <h1 align="center">Clavion</h1>
 <p align="center"><b>Cross-bank mule network detection</b><br>Hackday 2.0 &nbsp; · &nbsp; FIN06 &nbsp; · &nbsp; Synthetic banking data</p>
 <p align="center">
-  <a href="#run-locally"><strong>Admin setup</strong></a>
+  <a href="https://champion-08.github.io/CLAVION/"><strong>Launch live demo ↗</strong></a>
   &nbsp; · &nbsp; <a href="#try-it-in-one-minute">Demo walkthrough</a>
   &nbsp; · &nbsp; <a href="#run-locally">Run locally</a>
   &nbsp; · &nbsp; <a href="docs/guide.md">Field guide</a>
 </p>
 
-[![Clavion dashboard showing transfer hotspots across India and a ranked queue of eight alerts](docs/dashboard.png)](#run-locally)
+[![Clavion dashboard showing transfer hotspots across India and a ranked queue of eight alerts](docs/dashboard.png)](https://champion-08.github.io/CLAVION/)
 
 **Can you spot a money mule without flagging a busy merchant?** Both can receive hundreds of payments. Clavion lets you follow where the money goes next, how quickly it moves and which connections become visible when six banks share transaction records.
 
 ## Try it in one minute
 
-[Start the server](#run-locally), sign in and select **Guided demo**.
+[Open Clavion in your browser](https://champion-08.github.io/CLAVION/) and select **Guided demo**. Anyone can try the synthetic network without installing software or signing in. Reviews stay in your browser. Use fictional details only.
+
+For a separate workspace with an admin password, [run the Node.js version](#run-locally).
 
 1. **Start with Aster Bank.** Count its alerts, then advance to the combined view.
 2. **Trace the loop.** Select **Trace loop** to follow six transfers across ten minutes back to the starting account.
@@ -40,9 +42,11 @@ At 54, the detector catches the last mule and also flags two legitimate merchant
 
 ## Run locally
 
-Install Node.js 24 LTS. In the project folder run
+Install [Node.js 24 LTS](https://nodejs.org/) and [Git](https://git-scm.com/). In a terminal run
 
 ```sh
+git clone https://github.com/Champion-08/CLAVION.git
+cd CLAVION
 npm run setup
 npm start
 ```
@@ -53,9 +57,9 @@ Save the generated admin password in a password manager. Open http://127.0.0.1:3
 
 ## Deploy with GitHub and Render
 
-1. Unpublish the old GitHub Pages deployment under repository Settings → Pages and set the publishing branch to None. Static hosting cannot enforce login. Never serve this folder with a static file server.
+1. GitHub Pages serves the public demo from `index.html`. The admin workspace uses `server.cjs` and `dashboard.html` on a separate host. Keep the Pages link for judges and share the admin URL only with authorized users.
 2. Push the project to GitHub. In Render choose New → Blueprint and connect Champion-08/CLAVION on main. Use render.yaml and set ADMIN_PASSWORD to a unique random secret of at least 16 characters. The hosted password is separate from your local one.
-3. Open the assigned HTTPS URL, sign in as admin, and update any presentation QR codes and public links. Set ADMIN_USER in Render if desired. Rotate secrets through the host and restart the service.
+3. Open the assigned HTTPS URL, sign in as admin, and check that signing out returns you to the login page. Set ADMIN_USER in Render if desired. Rotate secrets through the host and restart the service.
 4. Use one server instance behind HTTPS. Sessions and login throttles are in memory and reset on restart. A public repository still exposes demo source and synthetic data. Keep all real banking information out of this prototype.
 
 ## Tests
